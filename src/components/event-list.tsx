@@ -96,8 +96,17 @@ export default function EventList({
                 onPress={() => setShowingFavourites(true)}
                 style={[s.tab, showingFavourites && s.activeTab]}
               >
+                <SymbolView
+                  name={{
+                    ios: showingFavourites ? "heart.fill" : "heart",
+                    android: showingFavourites ? "favorite" : "favorite_border",
+                    web: showingFavourites ? "favorite" : "favorite_border",
+                  }}
+                  tintColor="#101828"
+                  size={18}
+                />
                 <Text style={s.tabText}>
-                  {showingFavourites ? "♥" : "♡"} Favourites (
+                  Favourites (
                   {
                     events.filter((event) => favourites.includes(event.id))
                       .length

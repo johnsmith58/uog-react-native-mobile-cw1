@@ -4,7 +4,7 @@ import { router } from "expo-router";
 import { isEventUnavailable, photoUri, type Event } from "@/data/events";
 import { Badges, Favourite, s } from "./event-ui";
 
-// Show the event cover, date, favourite button, and attendee information in one card.
+// Show the event cover, date, organiser, and favourite button in one card.
 export default function EventCard({ event }: { event: Event }) {
   const date = new Date(`${event.date}T12:00:00`);
   const unavailable = isEventUnavailable(event);
@@ -87,6 +87,22 @@ export default function EventCard({ event }: { event: Event }) {
               {event.location}
             </Text>
           </View>
+          {!!event.organiser.trim() && (
+            <View style={styles.info}>
+              <SymbolView
+                name={{ ios: "person", android: "person", web: "person" }}
+                tintColor="#8295B5"
+                size={16}
+              />
+              <Text
+                style={styles.infoText}
+                numberOfLines={1}
+                accessibilityLabel={`Organiser: ${event.organiser.trim()}`}
+              >
+                {event.organiser.trim()}
+              </Text>
+            </View>
+          )}
           <View
             style={styles.sessions}
             accessibilityLabel={`${event.sessions.length} sessions`}
@@ -159,6 +175,6 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "space-between",
   },
-  info: { flex: 1, flexDirection: "row", alignItems: "center", gap: 6 },
+  info: { flex: 1, minWidth: 0, flexDirection: "row", alignItems: "center", gap: 6 },
   infoText: { color: "#475E80", fontSize: 13, flex: 1, lineHeight: 20 },
 });

@@ -1,4 +1,5 @@
 import { Pressable, StyleSheet, Text, View } from "react-native";
+import { SymbolView } from "expo-symbols";
 import { useEvents, type Event } from "@/data/events";
 // Show whether an event is saved and let the user add or remove it.
 export function Favourite({ id }: { id: number }) {
@@ -15,15 +16,22 @@ export function Favourite({ id }: { id: number }) {
         disabled: !ready || !!storageError,
       }}
       disabled={!ready || !!storageError}
+      hitSlop={6}
       onPress={() => void toggle(id)}
       style={[
         s.favourite,
-        { borderRadius: 24, backgroundColor: saved ? "#345BFF" : "#FFFFFF" },
+        { backgroundColor: saved ? "#345BFF" : "#F7F7F7" },
       ]}
     >
-      <Text style={{ color: saved ? "#FFFFFF" : "#101828", fontSize: 25 }}>
-        {saved ? "♥" : "♡"}
-      </Text>
+      <SymbolView
+        name={{
+          ios: saved ? "heart.fill" : "heart",
+          android: saved ? "favorite" : "favorite_border",
+          web: saved ? "favorite" : "favorite_border",
+        }}
+        tintColor={saved ? "#FFFFFF" : "#344054"}
+        size={18}
+      />
     </Pressable>
   );
 }
@@ -99,6 +107,8 @@ export const s = StyleSheet.create({
   },
   tab: {
     flex: 1,
+    flexDirection: "row",
+    gap: 6,
     alignItems: "center",
     justifyContent: "center",
     minHeight: 44,
@@ -163,8 +173,11 @@ export const s = StyleSheet.create({
     borderRadius: 20,
   },
   favourite: {
-    minWidth: 48,
-    minHeight: 48,
+    width: 36,
+    height: 36,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: "#FFFFFF",
     alignItems: "center",
     justifyContent: "center",
   },
